@@ -6,25 +6,21 @@ class Main {
         Scanner sc = new Scanner(System.in);
 
         int n = sc.nextInt();
-        String s = sc.next();
 
-        int level = 0;
-        int valleys = 0;
+        int min = Integer.MAX_VALUE;
+        int count = 0;
 
         for (int i = 0; i < n; i++) {
 
-            if (s.charAt(i) == 'U') {
-                level++;
-            } else {
-                level--;
-            }
+            int rank = sc.nextInt();
 
-            if (s.charAt(i) == 'U' && level == 0) {
-                valleys++;
+            if (rank < min) {
+                count++;
+                min = rank;
             }
         }
 
-        System.out.println(valleys);
+        System.out.println(count);
 
         sc.close();
     }
